@@ -137,7 +137,8 @@
 #define OMV_UMA_BLOCK1_SIZE                   (496K)
 #define OMV_UMA_BLOCK1_FLAGS                  (UMA_FAST | UMA_DTCM)
 #define OMV_MSC_BUF_SIZE                      (2K)   // USB MSC bot data
-#define OMV_LINE_BUF_SIZE                     (11 * 1024) // Image line buffer round(2592 * 2BPP * 2 buffers).
+#define OMV_LINE_BUF_SIZE                     (3 * 1024) // Image line buffer round(640 * 2BPP * 2 buffers).
+//#define OMV_LINE_BUF_SIZE                     (11 * 1024) // Image line buffer round(2592 * 2BPP * 2 buffers).
 #define OMV_VOSPI_DMA_BUFFER                  ".dma_buffer"
 
 // Memory map.
