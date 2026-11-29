@@ -29,7 +29,7 @@
 #define OMV_GPU_ENABLE                        (1)
 
 // CSI drivers configuration.
-//#define OMV_OV2640_ENABLE                     (1)
+#define OMV_OV2640_ENABLE                     (1)
 
 #define OMV_OV5640_ENABLE                     (0)
 #define OMV_OV5640_AF_ENABLE                  (0)
