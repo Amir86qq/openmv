@@ -22,8 +22,8 @@
 #define OMV_JPEG_CODEC_ENABLE                 (1)
 #define OMV_JPEG_QUALITY_LOW                  (50)
 #define OMV_JPEG_QUALITY_HIGH                 (90)
-//#define OMV_JPEG_QUALITY_THRESHOLD            (1920 * 1080 * 2)
-#define OMV_JPEG_QUALITY_THRESHOLD            (320 * 240 * 2)
+#define OMV_JPEG_QUALITY_THRESHOLD            (1920 * 1080 * 2)
+
 
 // GPU Configuration
 #define OMV_GPU_ENABLE                        (1)
@@ -64,7 +64,7 @@
 // OpenMV protocol configuration.
 #define OMV_PROTOCOL_MAX_BUFFER_SIZE          (4096)
 #define OMV_PROTOCOL_HW_CAPS                  OMV_PROTOCOL_HW_CAPS_MAKE(HAS_JPEG, HAS_DRAM, HAS_CRC , HAS_SD)
-//#define OMV_PROTOCOL_HW_CAPS                  OMV_PROTOCOL_HW_CAPS_MAKE(HAS_JPEG, HAS_DRAM, HAS_CRC, HAS_SD)
+
 
 // Defined for cpu frequency scaling to override the revid.
 #define OMV_MAX_CPU_FREQ                    (400)
@@ -137,8 +137,8 @@
 #define OMV_UMA_BLOCK1_SIZE                   (496K)
 #define OMV_UMA_BLOCK1_FLAGS                  (UMA_FAST | UMA_DTCM)
 #define OMV_MSC_BUF_SIZE                      (2K)   // USB MSC bot data
-#define OMV_LINE_BUF_SIZE                     (3 * 1024) // Image line buffer round(640 * 2BPP * 2 buffers).
-//#define OMV_LINE_BUF_SIZE                     (11 * 1024) // Image line buffer round(2592 * 2BPP * 2 buffers).
+
+#define OMV_LINE_BUF_SIZE                     (11 * 1024) // Image line buffer round(2592 * 2BPP * 2 buffers).
 #define OMV_VOSPI_DMA_BUFFER                  ".dma_buffer"
 
 // Memory map.
