@@ -203,6 +203,22 @@
 #define OMV_FIR_I2C_SPEED                     (OMV_I2C_SPEED_FULL)
 
 
+// Soft I2C bus.
+#define OMV_SOFT_I2C_SIOC_PIN                 (&omv_pin_B10_GPIO)
+#define OMV_SOFT_I2C_SIOD_PIN                 (&omv_pin_B11_GPIO)
+#define OMV_SOFT_I2C_SPIN_DELAY               64
+
+// FIR SPI bus
+//#define OMV_CSI_SPI_ID                        (3)
+
+// WINC1500 WiFi module SPI bus
+//#define OMV_WINC_SPI_ID                       (2)
+//#define OMV_WINC_SPI_BAUDRATE                 (40000000)
+//#define OMV_WINC_EN_PIN                       (&omv_pin_A5_GPIO)
+//#define OMV_WINC_RST_PIN                      (&omv_pin_D12_GPIO)
+//#define OMV_WINC_IRQ_PIN                      (&omv_pin_D13_GPIO)
+
+
 // Camera Interface
 #define OMV_CSI_CLK_SOURCE                    (OMV_CSI_CLK_SOURCE_TIM)
 #define OMV_CSI_CLK_FREQUENCY                 (12000000)
