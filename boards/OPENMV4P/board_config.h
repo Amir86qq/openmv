@@ -247,7 +247,9 @@
 #define OMV_CSI_VSYNC_PIN                     (&omv_pin_G9_DCMI)
 #define OMV_CSI_PXCLK_PIN                     (&omv_pin_A6_DCMI)
 #define OMV_CSI_RESET_PIN                     (&omv_pin_E2_GPIO)
+#define OMV_CSI_RESET_DELAY                 (100)
 #define OMV_CSI_POWER_PIN                     (&omv_pin_E3_GPIO)
+#define OMV_CSI_POWER_DELAY                 (100)
 
 // Physical I2C buses.
 
