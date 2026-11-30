@@ -204,9 +204,9 @@
 
 
 // Soft I2C bus.
-#define OMV_SOFT_I2C_SIOC_PIN                 (&omv_pin_H4_GPIO)
-#define OMV_SOFT_I2C_SIOD_PIN                 (&omv_pin_H5_GPIO)
-#define OMV_SOFT_I2C_SPIN_DELAY               64
+//#define OMV_SOFT_I2C_SIOC_PIN                 (&omv_pin_H4_GPIO)
+//#define OMV_SOFT_I2C_SIOD_PIN                 (&omv_pin_H5_GPIO)
+//#define OMV_SOFT_I2C_SPIN_DELAY               64
 
 // FIR SPI bus
 //#define OMV_CSI_SPI_ID                        (3)
