@@ -44,19 +44,19 @@
 //#define OMV_MT9V0XX_ENABLE                    (0)
 //#define OMV_MT9V0XX_FSYNC_PIN                 (&omv_pin_B4_GPIO)
 
-#define OMV_OV9650_ENABLE                     (1)
-#define OMV_MT9M114_ENABLE                    (1)
-#define OMV_LEPTON_ENABLE                     (1)
-#define OMV_PAG7920_ENABLE                    (1)
-#define OMV_PAJ6100_ENABLE                    (1)
-#define OMV_PAJ6100_GLITCH_RECONFIG           (1)
-#define OMV_FROGEYE2020_ENABLE                (1)
+#define OMV_OV9650_ENABLE                     (0)
+#define OMV_MT9M114_ENABLE                    (0)
+#define OMV_LEPTON_ENABLE                     (0)
+#define OMV_PAG7920_ENABLE                    (0)
+#define OMV_PAJ6100_ENABLE                    (0)
+#define OMV_PAJ6100_GLITCH_RECONFIG           (0)
+#define OMV_FROGEYE2020_ENABLE                (0)
 
 // FIR drivers configuration.
-#define OMV_FIR_MLX90621_ENABLE               (1)
-#define OMV_FIR_MLX90640_ENABLE               (1)
-#define OMV_FIR_MLX90641_ENABLE               (1)
-#define OMV_FIR_AMG8833_ENABLE                (1)
+#define OMV_FIR_MLX90621_ENABLE               (0)
+#define OMV_FIR_MLX90640_ENABLE               (0)
+#define OMV_FIR_MLX90641_ENABLE               (0)
+#define OMV_FIR_AMG8833_ENABLE                (0)
 
 
 // USB IRQn.
