@@ -25,7 +25,7 @@
 //#define OMV_JPEG_QUALITY_THRESHOLD            (1920 * 1080 * 2)
 //
 #define OMV_JPEG_QUALITY_THRESHOLD            (320 * 240 * 2)
-//#define OMV_JPEG_QUALITY_THRESHOLD            (640 * 480 * 2)
+
 
 // GPU Configuration
 #define OMV_GPU_ENABLE                        (1)
@@ -222,7 +222,7 @@
 
 // Camera Interface
 #define OMV_CSI_CLK_SOURCE                    (OMV_CSI_CLK_SOURCE_TIM)
-#define OMV_CSI_CLK_FREQUENCY                 (12500000)
+#define OMV_CSI_CLK_FREQUENCY                 (6000000)
 #define OMV_CSI_TIM                           (TIM1)
 #define OMV_CSI_TIM_PIN                       (&omv_pin_A8_TIM1)
 #define OMV_CSI_TIM_CHANNEL                   (TIM_CHANNEL_1)
