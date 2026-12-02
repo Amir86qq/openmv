@@ -6,7 +6,7 @@
  * 
  * This work is licensed under the MIT license, see the file LICENSE for details.
  * 
- * Board configuration and pin definitions.       
+ * Board configuration and pin definitions.        
  */       
 #ifndef __BOARD_CONFIG_H__
 #define __BOARD_CONFIG_H__
@@ -222,7 +222,7 @@
 
 // Camera Interface
 #define OMV_CSI_CLK_SOURCE                    (OMV_CSI_CLK_SOURCE_TIM)
-#define OMV_CSI_CLK_FREQUENCY                 (6000000)
+#define OMV_CSI_CLK_FREQUENCY                 (7000000)
 #define OMV_CSI_TIM                           (TIM1)
 #define OMV_CSI_TIM_PIN                       (&omv_pin_A8_TIM1)
 #define OMV_CSI_TIM_CHANNEL                   (TIM_CHANNEL_1)
