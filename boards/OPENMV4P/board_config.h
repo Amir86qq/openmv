@@ -222,7 +222,7 @@
 
 // Camera Interface
 #define OMV_CSI_CLK_SOURCE                    (OMV_CSI_CLK_SOURCE_TIM)
-#define OMV_CSI_CLK_FREQUENCY                 (10000000)
+#define OMV_CSI_CLK_FREQUENCY                 (6000000)
 #define OMV_CSI_TIM                           (TIM1)
 #define OMV_CSI_TIM_PIN                       (&omv_pin_A8_TIM1)
 #define OMV_CSI_TIM_CHANNEL                   (TIM_CHANNEL_1)
@@ -248,9 +248,9 @@
 #define OMV_CSI_VSYNC_PIN                     (&omv_pin_G9_DCMI)
 #define OMV_CSI_PXCLK_PIN                     (&omv_pin_A6_DCMI)
 #define OMV_CSI_RESET_PIN                     (&omv_pin_E2_GPIO)
-#define OMV_CSI_RESET_DELAY                 (100)
+#define OMV_CSI_RESET_DELAY                 (200)
 #define OMV_CSI_POWER_PIN                     (&omv_pin_E3_GPIO)
-#define OMV_CSI_POWER_DELAY                 (100)
+#define OMV_CSI_POWER_DELAY                 (200)
 
 // Physical I2C buses.
 
