@@ -24,7 +24,8 @@
 #define OMV_JPEG_QUALITY_HIGH                 (90)
 //#define OMV_JPEG_QUALITY_THRESHOLD            (1920 * 1080 * 2)
 //
-#define OMV_JPEG_QUALITY_THRESHOLD            (320 * 240 * 2)
+//#define OMV_JPEG_QUALITY_THRESHOLD            (320 * 240 * 2)
+#define OMV_JPEG_QUALITY_THRESHOLD            (640 * 480 * 2)
 
 // GPU Configuration
 #define OMV_GPU_ENABLE                        (1)
