@@ -122,7 +122,6 @@
 // Power supply configuration
 #define OMV_PWR_SUPPLY                (PWR_LDO_SUPPLY)
 
-
 //Linker script constants (see the linker script template stm32.ld.S).
 #define OMV_MAIN_MEMORY                       SRAM1  // Data/BSS memory
 #define OMV_STACK_MEMORY                      ITCM   // stack memory
@@ -134,13 +133,13 @@
 #define OMV_DMA_MEMORY_D2                     SRAM3  // Domain 2 DMA buffers.
 #define OMV_DMA_MEMORY_D3                     SRAM4  // Domain 3 DMA buffers.
 #define OMV_GC_BLOCK0_MEMORY                  SRAM1  // Main GC block
-#define OMV_GC_BLOCK0_SIZE                    (232K) // 👈 برگشت به مقدار استاندارد (رفع ارور اول)
+#define OMV_GC_BLOCK0_SIZE                    (232K) // برگشت به مقدار استاندارد
 
-// 👇 آوردن UMA و GC بلاک 1 که برای بیلد شدن نیاز است
+// 👇 تغییرات جدید برای افزایش Heap
 #define OMV_GC_BLOCK1_MEMORY                  DRAM   // Extra GC block 1.
-#define OMV_GC_BLOCK1_SIZE                    (4M)   // 👈 4 مگابایت حافظه Heap
+#define OMV_GC_BLOCK1_SIZE                    (12M)  // 👈 افزایش Heap به 12 مگابایت
 #define OMV_UMA_BLOCK0_MEMORY                 DRAM   // Default UMA pool.
-#define OMV_UMA_BLOCK0_SIZE                   (27M)  // 👈 27 مگابایت برای فریم‌بافر و UMA
+#define OMV_UMA_BLOCK0_SIZE                   (19M)  // 👈 کاهش UMA به 19 مگابایت
 #define OMV_UMA_BLOCK0_FLAGS                  (UMA_DEFAULT)
 #define OMV_UMA_BLOCK1_MEMORY                 SRAM0  // Fast UMA pool.
 #define OMV_UMA_BLOCK1_SIZE                   (496K)
@@ -152,20 +151,21 @@
 // Memory map.
 #define OMV_FLASH_ORIGIN                      0x08000000
 #define OMV_FLASH_LENGTH                      2048K
-#define OMV_DTCM_ORIGIN                       0x20000000 // Note accessible by CPU and MDMA only.
+#define OMV_DTCM_ORIGIN                       0x20000000 
 #define OMV_DTCM_LENGTH                       128K
 #define OMV_ITCM_ORIGIN                       0x00000000
 #define OMV_ITCM_LENGTH                       64K
 #define OMV_SRAM0_ORIGIN                      0x24000000
 #define OMV_SRAM0_LENGTH                      512K
 #define OMV_SRAM1_ORIGIN                      0x30000000
-#define OMV_SRAM1_LENGTH                      256K // SRAM1 + SRAM2 + 1/2 SRAM3
+#define OMV_SRAM1_LENGTH                      256K 
 #define OMV_SRAM3_ORIGIN                      0x30040000
 #define OMV_SRAM3_LENGTH                      32K
 #define OMV_SRAM4_ORIGIN                      0x38000000
 #define OMV_SRAM4_LENGTH                      64K
 #define OMV_DRAM_ORIGIN                       0xC0000000
 #define OMV_DRAM_LENGTH                       32M
+
 
 
 // Flash configuration.
