@@ -121,31 +121,32 @@
 
 // Power supply configuration
 #define OMV_PWR_SUPPLY                (PWR_LDO_SUPPLY)
-// Linker script constants (see the linker script template stm32.ld.S).
-// Note: fb_alloc is a stack-based, dynamically allocated memory on FB.
-// The maximum available fb_alloc memory = FB_ALLOC_SIZE + FB_SIZE - (w*h*bpp).
+
+
+//Linker script constants (see the linker script template stm32.ld.S).
 #define OMV_MAIN_MEMORY                       SRAM1  // Data/BSS memory
 #define OMV_STACK_MEMORY                      ITCM   // stack memory
 #define OMV_STACK_SIZE                        (64K)
-#define OMV_FB_MEMORY                         DRAM   // Framebuffer, fb_alloc
-#define OMV_FB_SIZE                           (16M)  // FB memory: header + VGA/GS image
-#define OMV_FB_ALLOC_SIZE                     (11M)  // minimum fb alloc size
-#define OMV_FB_OVERLAY_MEMORY                 SRAM0  // Fast fb_alloc memory.
-#define OMV_FB_OVERLAY_SIZE                   (496K) // Fast fb_alloc memory size.
-#define OMV_JPEG_MEMORY                       DRAM   // JPEG buffer memory buffer.
-#define OMV_JPEG_SIZE                         (1M)   // IDE JPEG buffer (header + data).
-#define OMV_VOSPI_MEMORY                      SRAM4  // VoSPI buffer memory.
-#define OMV_VOSPI_SIZE                        (38K)
+#define OMV_SB_MEMORY                         DRAM   // Streaming buffer memory.
+#define OMV_SB_SIZE                           (1M)   // Streaming buffer size.
 #define OMV_DMA_MEMORY                        SRAM3  // Misc DMA buffers memory.
 #define OMV_DMA_MEMORY_D1                     SRAM0  // Domain 1 DMA buffers.
 #define OMV_DMA_MEMORY_D2                     SRAM3  // Domain 2 DMA buffers.
 #define OMV_DMA_MEMORY_D3                     SRAM4  // Domain 3 DMA buffers.
 #define OMV_GC_BLOCK0_MEMORY                  SRAM1  // Main GC block
-#define OMV_GC_BLOCK0_SIZE                    (239K)
-#define OMV_GC_BLOCK1_MEMORY                  DRAM   // Extra GC block 0.
-#define OMV_GC_BLOCK1_SIZE                    (4M)
+#define OMV_GC_BLOCK0_SIZE                    (232K) // 👈 برگشت به مقدار استاندارد (رفع ارور اول)
+
+// 👇 آوردن UMA و GC بلاک 1 که برای بیلد شدن نیاز است
+#define OMV_GC_BLOCK1_MEMORY                  DRAM   // Extra GC block 1.
+#define OMV_GC_BLOCK1_SIZE                    (4M)   // 👈 4 مگابایت حافظه Heap
+#define OMV_UMA_BLOCK0_MEMORY                 DRAM   // Default UMA pool.
+#define OMV_UMA_BLOCK0_SIZE                   (27M)  // 👈 27 مگابایت برای فریم‌بافر و UMA
+#define OMV_UMA_BLOCK0_FLAGS                  (UMA_DEFAULT)
+#define OMV_UMA_BLOCK1_MEMORY                 SRAM0  // Fast UMA pool.
+#define OMV_UMA_BLOCK1_SIZE                   (496K)
+#define OMV_UMA_BLOCK1_FLAGS                  (UMA_FAST | UMA_DTCM)
 #define OMV_MSC_BUF_SIZE                      (2K)   // USB MSC bot data
-#define OMV_SDRAM_SIZE                        (32 * 1024 * 1024) // This needs to be here for UVC firmware.
+#define OMV_SDRAM_SIZE                        (32 * 1024 * 1024) 
 #define OMV_LINE_BUF_SIZE                     (11 * 1024) // Image line buffer round(2592 * 2BPP * 2 buffers).
 
 // Memory map.
