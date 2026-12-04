@@ -73,11 +73,11 @@
 
 
 // Defined for cpu frequency scaling to override the revid.
-#define OMV_MAX_CPU_FREQ                    (400)
+//#define OMV_MAX_CPU_FREQ                    (400)
 
 //PLL1 400MHz for USB, SDMMC and FDCAN
 #define OMV_OSC_PLL1M                         (5)
-#define OMV_OSC_PLL1N                         (160)
+#define OMV_OSC_PLL1N                         (192)
 #define OMV_OSC_PLL1P                         (2)
 #define OMV_OSC_PLL1Q                         (16)
 #define OMV_OSC_PLL1R                         (2)
