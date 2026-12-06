@@ -85,15 +85,17 @@
 #define OMV_OSC_PLL1VCO                       (RCC_PLL1VCOWIDE)
 #define OMV_OSC_PLL1FRAC                      (0)
 
-// PLL2 200MHz for FMC and QSPI.
+
+// PLL2 160MHz for FMC and QSPI (Resulting in 80MHz for SDRAM).
 #define OMV_OSC_PLL2M                         (5)
-#define OMV_OSC_PLL2N                         (80)
+#define OMV_OSC_PLL2N                         (64)  // 👈 تغییر از 80 به 64 برای رسیدن به 160MHz
 #define OMV_OSC_PLL2P                         (2)
 #define OMV_OSC_PLL2Q                         (2)
 #define OMV_OSC_PLL2R                         (2)
 #define OMV_OSC_PLL2VCI                       (RCC_PLL2VCIRANGE_2)
 #define OMV_OSC_PLL2VCO                       (RCC_PLL2VCOWIDE)
 #define OMV_OSC_PLL2FRAC                      (0)
+
 
 // PLL3 160MHz for ADC and SPI123
 #define OMV_OSC_PLL3M                         (5)
