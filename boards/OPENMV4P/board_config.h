@@ -126,13 +126,10 @@
 // Power supply configuration
 #define OMV_PWR_SUPPLY                (PWR_LDO_SUPPLY)
 
-//Linker script constants (see the linker script template stm32.ld.S).
+// Linker script constants (see the linker script template stm32.ld.S).
 #define OMV_MAIN_MEMORY                       SRAM1  // Data/BSS memory
-
-// 👇 تغییر اول: انتقال استک به DTCM و افزایش سایز آن برای پردازش‌های سنگین AI
-#define OMV_STACK_MEMORY                      DTCM   // stack memory (تغییر از ITCM به DTCM)
-#define OMV_STACK_SIZE                        (128K) // stack size (افزایش از 64K به 128K)
-
+#define OMV_STACK_MEMORY                      ITCM   // stack memory
+#define OMV_STACK_SIZE                        (64K)
 #define OMV_SB_MEMORY                         DRAM   // Streaming buffer memory.
 #define OMV_SB_SIZE                           (1M)   // Streaming buffer size.
 #define OMV_DMA_MEMORY                        SRAM3  // Misc DMA buffers memory.
@@ -141,17 +138,11 @@
 #define OMV_DMA_MEMORY_D3                     SRAM4  // Domain 3 DMA buffers.
 #define OMV_GC_BLOCK0_MEMORY                  SRAM1  // Main GC block
 #define OMV_GC_BLOCK0_SIZE                    (232K)
-
-// 👇 تغییر دوم: افزایش حافظه Heap برای مدل هوش مصنوعی از 4 مگابایت به 12 مگابایت
 #define OMV_GC_BLOCK1_MEMORY                  DRAM   // Extra GC block 0.
-#define OMV_GC_BLOCK1_SIZE                    (12M)  // (تغییر از 4M به 12M برای جا دادن مدل و Tensor Arena)
-
+#define OMV_GC_BLOCK1_SIZE                    (4M)
 #define OMV_FONT_CACHE_SIZE                   (32 * 1024) // Glyph cache for draw_string(), from the heap.
 #define OMV_UMA_BLOCK0_MEMORY                 DRAM   // Default UMA pool.
-
-// 👇 تغییر سوم: کاهش UMA به 19 مگابایت تا مجموع حافظه‌ها دقیقاً 32 مگابایت بماند (1+12+19=32)
-#define OMV_UMA_BLOCK0_SIZE                   (19M)  // (تغییر از 27M به 19M برای بالانس حافظه)
-
+#define OMV_UMA_BLOCK0_SIZE                   (27M)
 #define OMV_UMA_BLOCK0_FLAGS                  (UMA_DEFAULT)
 #define OMV_UMA_BLOCK1_MEMORY                 SRAM0  // Fast UMA pool.
 #define OMV_UMA_BLOCK1_SIZE                   (496K)
@@ -250,7 +241,7 @@
 #define OMV_CSI_TIM_CLK_SLEEP_DISABLE()       __TIM1_CLK_SLEEP_DISABLE()
 #define OMV_CSI_DMA_CHANNEL                   (DMA2_Stream1)
 #define OMV_CSI_DMA_REQUEST                   (DMA_REQUEST_DCMI)
-#define OMV_CSI_DMA_MEMCPY_ENABLE             (0)
+#define OMV_CSI_DMA_MEMCPY_ENABLE             (1)
 #define OMV_CSI_HW_CROP_ENABLE                (1)
 
 #define OMV_CSI_D0_PIN                        (&omv_pin_C6_DCMI)
