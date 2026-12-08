@@ -149,7 +149,6 @@
 // Power supply configuration
 #define OMV_PWR_SUPPLY                      (PWR_SMPS_SUPPLY)
 
-
 // Linker script constants (see common.ld.S).
 #define OMV_MAIN_MEMORY                     SRAM2  // Data/BSS memory
 #define OMV_STACK_MEMORY                    SRAM2  // stack memory
@@ -157,12 +156,15 @@
 #define OMV_STACK_SIZE                      (64K)
 #define OMV_HEAP_MEMORY                     SRAM1  // libc/sbrk heap memory
 #define OMV_HEAP_SIZE                       (128K)
-#define OMV_SB_MEMORY                       SRAM2   // Streaming buffer memory.
-#define OMV_SB_SIZE                         (96K)   // Streaming buffer size.
+#define OMV_SB_MEMORY                       SRAM2  // Streaming buffer memory.
+#define OMV_SB_SIZE                         (96K)  // Streaming buffer size.
 #define OMV_DMA_MEMORY                      SRAM2  // Misc DMA buffers memory.
 #define OMV_DMA_MEMORY_D2                   SRAM7  // Domain 2 DMA buffers.
+
+// 🔥 تغییر اصلی: از 768K به 512K کاهش یافت تا خطای سرریز SRAM2 برطرف شود
 #define OMV_GC_BLOCK0_MEMORY                SRAM2  // Main GC block
-#define OMV_GC_BLOCK0_SIZE                  (768K)
+#define OMV_GC_BLOCK0_SIZE                  (512K)
+
 #define OMV_FONT_CACHE_SIZE                 (32 * 1024) // Glyph cache for draw_string(), from the heap.
 #define OMV_UMA_BLOCK0_MEMORY               SRAM1  // Default UMA pool.
 #define OMV_UMA_BLOCK0_SIZE                 (896K)
@@ -170,6 +172,7 @@
 #define OMV_UMA_BLOCK1_MEMORY               DTCM   // DTCM UMA pool.
 #define OMV_UMA_BLOCK1_SIZE                 (128K)
 #define OMV_UMA_BLOCK1_FLAGS                (UMA_DTCM)
+
 // Note: the allocator's control block (about 3.2K) sits at the start of this pool and a
 // sentinel at its end, so lib/stai/scripts/stm32n6_classic.mpool keeps NPU buffers 4K
 // away from both ends. Keep the two in step if either changes.
