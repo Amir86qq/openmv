@@ -145,36 +145,49 @@
 #define OMV_PWR_SUPPLY                      (PWR_SMPS_SUPPLY)
 
 // Linker script constants (see common.ld.S).
-#define OMV_MAIN_MEMORY                     SRAM1  // Data/BSS memory
-#define OMV_STACK_MEMORY                    SRAM1  // stack memory
+// --- بخش SRAM داخلی: دقیقاً از ساختار STM32N6 (مثل N6 Classic) ---
+#define OMV_MAIN_MEMORY                     SRAM2  // Data/BSS memory
+#define OMV_STACK_MEMORY                    SRAM2  // stack memory
 #define OMV_RAMFUNC_MEMORY                  ITCM
 #define OMV_STACK_SIZE                      (64K)
 #define OMV_HEAP_MEMORY                     SRAM1  // libc/sbrk heap memory
 #define OMV_HEAP_SIZE                       (128K)
-#define OMV_SB_MEMORY                       DRAM   // Streaming buffer memory.
-#define OMV_SB_SIZE                         (1M)   // Streaming buffer size.
-#define OMV_DMA_MEMORY                      SRAM1  // Misc DMA buffers memory.
+#define OMV_DMA_MEMORY                      SRAM2  // Misc DMA buffers memory.
 #define OMV_DMA_MEMORY_D2                   SRAM7  // Domain 2 DMA buffers.
-#define OMV_GC_BLOCK0_MEMORY                SRAM2  // Main GC block
-#define OMV_GC_BLOCK0_SIZE                  (1M)
-#define OMV_GC_BLOCK1_MEMORY                DRAM   // Main GC block
-#define OMV_GC_BLOCK1_SIZE                  (24M)
+#define OMV_GC_BLOCK0_MEMORY                SRAM2  // Main GC block in fast internal RAM
+#define OMV_GC_BLOCK0_SIZE                  (768K)
+
+// --- بخش حافظه خارجی (DRAM): تغییر یافته به FMC SDRAM (آدرس 0xC0000000) ---
+#define OMV_SB_MEMORY                       DRAM   // Streaming buffer memory (مثل 4P)
+#define OMV_SB_SIZE                         (1M)   // Streaming buffer size.
+
+// تخصیص حافظه‌های سنگین به SDRAM (مثل 4P)
+// از 32 مگابایت موجود، 4 مگابایت برای GC و 27 مگابایت برای UMA در نظر می‌گیریم
+#define OMV_GC_BLOCK1_MEMORY                DRAM   // Extra GC block
+#define OMV_GC_BLOCK1_SIZE                  (4M)
+#define OMV_FONT_CACHE_SIZE                 (32 * 1024) // Glyph cache
+
 #define OMV_UMA_BLOCK0_MEMORY               DRAM   // Default UMA pool.
-#define OMV_UMA_BLOCK0_SIZE                 (31M)
+#define OMV_UMA_BLOCK0_SIZE                 (27M)
 #define OMV_UMA_BLOCK0_FLAGS                (UMA_EXTERNAL | UMA_DEFAULT)
+
+// --- بخش SRAM داخلی ادامه ---
 #define OMV_UMA_BLOCK1_MEMORY               SRAM1  // Fast UMA pool.
-#define OMV_UMA_BLOCK1_SIZE                 (584K)
+#define OMV_UMA_BLOCK1_SIZE                 (580K)
 #define OMV_UMA_BLOCK1_FLAGS                (UMA_FAST | UMA_DTCM)
 #define OMV_UMA_BLOCK2_MEMORY               DTCM   // DTCM UMA pool.
 #define OMV_UMA_BLOCK2_SIZE                 (128K)
 #define OMV_UMA_BLOCK2_FLAGS                (UMA_DTCM)
-#define OMV_UMA_BLOCK3_MEMORY               SRAM3 // NPU AXI SRAM pool.
+#define OMV_UMA_BLOCK3_MEMORY               SRAM3  // NPU AXI SRAM pool.
 #define OMV_UMA_BLOCK3_SIZE                 (1792K)
 #define OMV_UMA_BLOCK3_FLAGS                (UMA_FAST | UMA_DTCM | UMA_TRANSIENT)
 #define OMV_MSC_BUF_SIZE                    (4K)   // USB MSC bot data
 #define OMV_VOSPI_DMA_BUFFER                ".d2_dma_buffer"
 
+// ==============================================================================
 // Memory map.
+// ==============================================================================
+// آدرس‌های SRAM داخلی STM32N6 (دقیقاً مشابه N6)
 #define OMV_DTCM_ORIGIN                     0x30000000
 #define OMV_DTCM_LENGTH                     128K
 #define OMV_ITCM_ORIGIN                     0x10000000
@@ -187,10 +200,15 @@
 #define OMV_SRAM3_LENGTH                    1792K       // 4 x 448KB
 #define OMV_SRAM7_ORIGIN                    0x38000000  // AHBSRAM1 + AHBSRAM2 combined
 #define OMV_SRAM7_LENGTH                    32K         // 16KB + 16KB = 32KB
-#define OMV_DRAM_ORIGIN                     0x90000000  // XSPI1
-#define OMV_DRAM_LENGTH                     64M         // 512 Mbits (64 MBytes)
 
+// 🔥 آدرس‌دهی FMC SDRAM شما (تغییر یافته از 0x90000000 به 0xC0000000)
+#define OMV_DRAM_ORIGIN                     0xC0000000  // FMC SDRAM Base Address
+#define OMV_DRAM_LENGTH                     32M         // 32 MB SDRAM
+
+// ==============================================================================
 // Flash configuration.
+// ==============================================================================
+// فلش خارجی (XSPI). این بخش باید ثابت بماند چون N6 فقط از طریق XSPI در آدرس 0x70000000 بوت می‌شود.
 #define OMV_FLASH_BOOT_ORIGIN               0x34180400
 #define OMV_FLASH_BOOT_LENGTH               512K
 #define OMV_FLASH_TXT_ORIGIN                0x70080000
