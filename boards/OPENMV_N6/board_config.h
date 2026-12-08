@@ -306,11 +306,11 @@
 #define OMV_TOF_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
 
 // IMU SPI bus
-//#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
-//#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
-//#define OMV_IMU_CHIP_LSM6DSM                (1)
-//#define OMV_IMU_X_Y_ROTATION_DEGREES        90
-//#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
+#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
+#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
+#define OMV_IMU_CHIP_LSM6DSM                (1)
+#define OMV_IMU_X_Y_ROTATION_DEGREES        90
+#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
 
 // MDF1
 #define OMV_MDF                             (ADF1_Filter0)
