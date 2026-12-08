@@ -63,13 +63,12 @@
 
 // USB IRQn.
 #define OMV_USB_IRQN                        (USB1_OTG_HS_IRQn)
-
 // OpenMV protocol configuration.
 #define OMV_PROTOCOL_MAX_BUFFER_SIZE        (8192)
 #define OMV_PROTOCOL_STDIO_BUFFER_SIZE      (2048)
 #define OMV_PROTOCOL_HW_CAPS                OMV_PROTOCOL_HW_CAPS_MAKE( \
         HAS_GPU, HAS_NPU, HAS_ISP, HAS_VENC, HAS_JPEG, HAS_DRAM,       \
-        HAS_CRC, HAS_PMU, HAS_WIFI, HAS_BT, HAS_SD, HAS_ETH, HAS_USB_HS)
+        HAS_CRC, HAS_PMU, HAS_SD, HAS_USB_HS)
 
 //PLL1 800MHz
 #define OMV_OSC_PLL1M                       (3)
@@ -141,7 +140,7 @@
 #define OMV_OSC_HSI_DIV                     (RCC_HSI_DIV1)
 #define OMV_OSC_HSI_CAL                     (RCC_HSICALIBRATION_DEFAULT)
 
-
+//pcb ات باید مطابق با این باشه دقیقا
 // Power supply configuration
 #define OMV_PWR_SUPPLY                      (PWR_SMPS_SUPPLY)
 
