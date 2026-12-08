@@ -57,10 +57,10 @@
 #define OMV_PS5520_ENABLE                   (1)
 
 // FIR drivers configuration.
-#define OMV_FIR_MLX90621_ENABLE             (1)
-#define OMV_FIR_MLX90640_ENABLE             (1)
-#define OMV_FIR_MLX90641_ENABLE             (1)
-#define OMV_FIR_AMG8833_ENABLE              (1)
+//#define OMV_FIR_MLX90621_ENABLE             (1)
+//#define OMV_FIR_MLX90640_ENABLE             (1)
+//#define OMV_FIR_MLX90641_ENABLE             (1)
+//#define OMV_FIR_AMG8833_ENABLE              (1)
 
 
 // USB IRQn.
@@ -274,16 +274,16 @@
 #define OMV_SPI_DMA_XFER_PORTS              (DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1)
 
 // SPI LCD Interface
-#define OMV_SPI_DISPLAY_CONTROLLER          (OMV_SPI2_ID)
-#define OMV_SPI_DISPLAY_MOSI_PIN            (&omv_pin_D7_SPI2)
-#define OMV_SPI_DISPLAY_MISO_PIN            (&omv_pin_D11_SPI2)
-#define OMV_SPI_DISPLAY_SCLK_PIN            (&omv_pin_A12_SPI2)
-#define OMV_SPI_DISPLAY_SSEL_PIN            (&omv_pin_A11_SPI2)
+//#define OMV_SPI_DISPLAY_CONTROLLER          (OMV_SPI2_ID)
+//#define OMV_SPI_DISPLAY_MOSI_PIN            (&omv_pin_D7_SPI2)
+//#define OMV_SPI_DISPLAY_MISO_PIN            (&omv_pin_D11_SPI2)
+//#define OMV_SPI_DISPLAY_SCLK_PIN            (&omv_pin_A12_SPI2)
+//#define OMV_SPI_DISPLAY_SSEL_PIN            (&omv_pin_A11_SPI2)
 
-#define OMV_SPI_DISPLAY_RS_PIN              (&omv_pin_D13_GPIO)
-#define OMV_SPI_DISPLAY_RST_PIN             (&omv_pin_G13_GPIO)
-#define OMV_SPI_DISPLAY_BL_PIN              (&omv_pin_G0_GPIO)
-#define OMV_SPI_DISPLAY_TRIPLE_BUFFER       (1)
+//#define OMV_SPI_DISPLAY_RS_PIN              (&omv_pin_D13_GPIO)
+//#define OMV_SPI_DISPLAY_RST_PIN             (&omv_pin_G13_GPIO)
+//#define OMV_SPI_DISPLAY_BL_PIN              (&omv_pin_G0_GPIO)
+//#define OMV_SPI_DISPLAY_TRIPLE_BUFFER       (1)
 
 // CSI SPI bus
 #define OMV_CSI_SPI_ID                      (OMV_SPI5_ID)
@@ -306,11 +306,11 @@
 #define OMV_TOF_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
 
 // IMU SPI bus
-#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
-#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
-#define OMV_IMU_CHIP_LSM6DSM                (1)
-#define OMV_IMU_X_Y_ROTATION_DEGREES        90
-#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
+//#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
+//#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
+//#define OMV_IMU_CHIP_LSM6DSM                (1)
+//#define OMV_IMU_X_Y_ROTATION_DEGREES        90
+//#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
 
 // MDF1
 #define OMV_MDF                             (ADF1_Filter0)
