@@ -149,34 +149,33 @@
 // Power supply configuration
 #define OMV_PWR_SUPPLY                      (PWR_SMPS_SUPPLY)
 
+
 // Linker script constants (see common.ld.S).
-#define OMV_MAIN_MEMORY                     SRAM1  // Data/BSS memory
-#define OMV_STACK_MEMORY                    SRAM1  // stack memory
+#define OMV_MAIN_MEMORY                     SRAM2  // Data/BSS memory
+#define OMV_STACK_MEMORY                    SRAM2  // stack memory
 #define OMV_RAMFUNC_MEMORY                  ITCM
 #define OMV_STACK_SIZE                      (64K)
 #define OMV_HEAP_MEMORY                     SRAM1  // libc/sbrk heap memory
 #define OMV_HEAP_SIZE                       (128K)
-#define OMV_SB_MEMORY                       DRAM   // Streaming buffer memory.
-#define OMV_SB_SIZE                         (1M)   // Streaming buffer size.
-#define OMV_DMA_MEMORY                      SRAM1  // Misc DMA buffers memory.
+#define OMV_SB_MEMORY                       SRAM2   // Streaming buffer memory.
+#define OMV_SB_SIZE                         (96K)   // Streaming buffer size.
+#define OMV_DMA_MEMORY                      SRAM2  // Misc DMA buffers memory.
 #define OMV_DMA_MEMORY_D2                   SRAM7  // Domain 2 DMA buffers.
 #define OMV_GC_BLOCK0_MEMORY                SRAM2  // Main GC block
-#define OMV_GC_BLOCK0_SIZE                  (1M)
-#define OMV_GC_BLOCK1_MEMORY                DRAM   // Main GC block
-#define OMV_GC_BLOCK1_SIZE                  (24M)
+#define OMV_GC_BLOCK0_SIZE                  (768K)
 #define OMV_FONT_CACHE_SIZE                 (32 * 1024) // Glyph cache for draw_string(), from the heap.
-#define OMV_UMA_BLOCK0_MEMORY               DRAM   // Default UMA pool.
-#define OMV_UMA_BLOCK0_SIZE                 (31M)
-#define OMV_UMA_BLOCK0_FLAGS                (UMA_EXTERNAL | UMA_DEFAULT)
-#define OMV_UMA_BLOCK1_MEMORY               SRAM1  // Fast UMA pool.
-#define OMV_UMA_BLOCK1_SIZE                 (580K)
-#define OMV_UMA_BLOCK1_FLAGS                (UMA_FAST | UMA_DTCM)
-#define OMV_UMA_BLOCK2_MEMORY               DTCM   // DTCM UMA pool.
-#define OMV_UMA_BLOCK2_SIZE                 (128K)
-#define OMV_UMA_BLOCK2_FLAGS                (UMA_DTCM)
-#define OMV_UMA_BLOCK3_MEMORY               SRAM3 // NPU AXI SRAM pool.
-#define OMV_UMA_BLOCK3_SIZE                 (1792K)
-#define OMV_UMA_BLOCK3_FLAGS                (UMA_FAST | UMA_DTCM | UMA_TRANSIENT)
+#define OMV_UMA_BLOCK0_MEMORY               SRAM1  // Default UMA pool.
+#define OMV_UMA_BLOCK0_SIZE                 (896K)
+#define OMV_UMA_BLOCK0_FLAGS                (UMA_DEFAULT)
+#define OMV_UMA_BLOCK1_MEMORY               DTCM   // DTCM UMA pool.
+#define OMV_UMA_BLOCK1_SIZE                 (128K)
+#define OMV_UMA_BLOCK1_FLAGS                (UMA_DTCM)
+// Note: the allocator's control block (about 3.2K) sits at the start of this pool and a
+// sentinel at its end, so lib/stai/scripts/stm32n6_classic.mpool keeps NPU buffers 4K
+// away from both ends. Keep the two in step if either changes.
+#define OMV_UMA_BLOCK2_MEMORY               SRAM3 // NPU AXI SRAM pool.
+#define OMV_UMA_BLOCK2_SIZE                 (1792K)
+#define OMV_UMA_BLOCK2_FLAGS                (UMA_FAST | UMA_DTCM | UMA_TRANSIENT)
 #define OMV_MSC_BUF_SIZE                    (4K)   // USB MSC bot data
 #define OMV_VOSPI_DMA_BUFFER                ".d2_dma_buffer"
 
@@ -193,8 +192,8 @@
 #define OMV_SRAM3_LENGTH                    1792K       // 4 x 448KB
 #define OMV_SRAM7_ORIGIN                    0x38000000  // AHBSRAM1 + AHBSRAM2 combined
 #define OMV_SRAM7_LENGTH                    32K         // 16KB + 16KB = 32KB
-#define OMV_DRAM_ORIGIN                     0x90000000  // XSPI1
-#define OMV_DRAM_LENGTH                     64M         // 512 Mbits (64 MBytes)
+
+
 
 // Flash configuration.
 #define OMV_FLASH_BOOT_ORIGIN               0x34180400
