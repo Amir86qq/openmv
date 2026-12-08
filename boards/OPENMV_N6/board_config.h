@@ -274,16 +274,16 @@
 #define OMV_SPI_DMA_XFER_PORTS              (DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1)
 
 // SPI LCD Interface
-//#define OMV_SPI_DISPLAY_CONTROLLER          (OMV_SPI2_ID)
-//#define OMV_SPI_DISPLAY_MOSI_PIN            (&omv_pin_D7_SPI2)
-//#define OMV_SPI_DISPLAY_MISO_PIN            (&omv_pin_D11_SPI2)
-//#define OMV_SPI_DISPLAY_SCLK_PIN            (&omv_pin_A12_SPI2)
-//#define OMV_SPI_DISPLAY_SSEL_PIN            (&omv_pin_A11_SPI2)
+#define OMV_SPI_DISPLAY_CONTROLLER          (OMV_SPI2_ID)
+#define OMV_SPI_DISPLAY_MOSI_PIN            (&omv_pin_D7_SPI2)
+#define OMV_SPI_DISPLAY_MISO_PIN            (&omv_pin_D11_SPI2)
+#define OMV_SPI_DISPLAY_SCLK_PIN            (&omv_pin_A12_SPI2)
+#define OMV_SPI_DISPLAY_SSEL_PIN            (&omv_pin_A11_SPI2)
 
-//#define OMV_SPI_DISPLAY_RS_PIN              (&omv_pin_D13_GPIO)
-//#define OMV_SPI_DISPLAY_RST_PIN             (&omv_pin_G13_GPIO)
-//#define OMV_SPI_DISPLAY_BL_PIN              (&omv_pin_G0_GPIO)
-//#define OMV_SPI_DISPLAY_TRIPLE_BUFFER       (1)
+#define OMV_SPI_DISPLAY_RS_PIN              (&omv_pin_D13_GPIO)
+#define OMV_SPI_DISPLAY_RST_PIN             (&omv_pin_G13_GPIO)
+#define OMV_SPI_DISPLAY_BL_PIN              (&omv_pin_G0_GPIO)
+#define OMV_SPI_DISPLAY_TRIPLE_BUFFER       (1)
 
 // CSI SPI bus
 #define OMV_CSI_SPI_ID                      (OMV_SPI5_ID)
