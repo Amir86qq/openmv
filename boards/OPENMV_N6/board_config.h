@@ -256,17 +256,17 @@
 #define OMV_SPI2_DMA_RX_REQUEST             (GPDMA1_REQUEST_SPI2_RX)
 
 // SPI bus 5
-#define OMV_SPI5_ID                         (5)
-#define OMV_SPI5_SCLK_PIN                   (&omv_pin_E15_SPI5)
-#define OMV_SPI5_MISO_PIN                   (&omv_pin_D4_SPI5)
-#define OMV_SPI5_MOSI_PIN                   (&omv_pin_A4_SPI5)
-#define OMV_SPI5_SSEL_PIN                   (&omv_pin_A3_SPI5)
-#define OMV_SPI5_DMA_TX_CHANNEL             (GPDMA1_Channel13)
-#define OMV_SPI5_DMA_TX_REQUEST             (GPDMA1_REQUEST_SPI5_TX)
-#define OMV_SPI5_DMA_RX_CHANNEL             (GPDMA1_Channel14)
-#define OMV_SPI5_DMA_RX_REQUEST             (GPDMA1_REQUEST_SPI5_RX)
-#define OMV_SPI_DMA_LIST_PORTS              (DMA_LINK_ALLOCATED_PORT0)
-#define OMV_SPI_DMA_XFER_PORTS              (DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1)
+//#define OMV_SPI5_ID                         (5)
+//#define OMV_SPI5_SCLK_PIN                   (&omv_pin_E15_SPI5)
+//#define OMV_SPI5_MISO_PIN                   (&omv_pin_D4_SPI5)
+//#define OMV_SPI5_MOSI_PIN                   (&omv_pin_A4_SPI5)
+//#define OMV_SPI5_SSEL_PIN                   (&omv_pin_A3_SPI5)
+//#define OMV_SPI5_DMA_TX_CHANNEL             (GPDMA1_Channel13)
+//#define OMV_SPI5_DMA_TX_REQUEST             (GPDMA1_REQUEST_SPI5_TX)
+//#define OMV_SPI5_DMA_RX_CHANNEL             (GPDMA1_Channel14)
+//#define OMV_SPI5_DMA_RX_REQUEST             (GPDMA1_REQUEST_SPI5_RX)
+//#define OMV_SPI_DMA_LIST_PORTS              (DMA_LINK_ALLOCATED_PORT0)
+//#define OMV_SPI_DMA_XFER_PORTS              (DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1)
 
 // SPI LCD Interface
 #define OMV_SPI_DISPLAY_CONTROLLER          (OMV_SPI2_ID)
@@ -296,11 +296,11 @@
 #define OMV_TOF_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
 
 // IMU SPI bus
-#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
-#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
-#define OMV_IMU_CHIP_LSM6DSM                (1)
-#define OMV_IMU_X_Y_ROTATION_DEGREES        90
-#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
+//#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
+//#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
+//#define OMV_IMU_CHIP_LSM6DSM                (1)
+//#define OMV_IMU_X_Y_ROTATION_DEGREES        90
+//#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
 
 // MDF1
 #define OMV_MDF                             (ADF1_Filter0)
