@@ -6,7 +6,7 @@
  *
  * This work is licensed under the MIT license, see the file LICENSE for details.
  *
- * Board configuration and pin definitions. 
+ * Board configuration and pin definitions.
  */
 #ifndef __BOARD_CONFIG_H__
 #define __BOARD_CONFIG_H__
@@ -32,6 +32,7 @@
 // GPU Configuration
 #define OMV_GPU_ENABLE                      (1)
 #define OMV_GPU_NEMA                        (1)
+#define OMV_GPU_3D_ENABLE                   (1)
 #define OMV_GPU_NEMA_BUFFER_SIZE            (32 * 1024)
 
 // VENC Configuration
@@ -51,6 +52,7 @@
 
 #define OMV_LEPTON_ENABLE                   (1)
 #define OMV_PAG7936_ENABLE                  (1)
+#define OMV_PAG7936_BLC_SLOPE               (0.22f)
 #define OMV_SOFTCSI_ENABLE                  (1)
 #define OMV_PS5520_ENABLE                   (1)
 
@@ -63,12 +65,13 @@
 
 // USB IRQn.
 #define OMV_USB_IRQN                        (USB1_OTG_HS_IRQn)
+
 // OpenMV protocol configuration.
 #define OMV_PROTOCOL_MAX_BUFFER_SIZE        (8192)
 #define OMV_PROTOCOL_STDIO_BUFFER_SIZE      (2048)
 #define OMV_PROTOCOL_HW_CAPS                OMV_PROTOCOL_HW_CAPS_MAKE( \
         HAS_GPU, HAS_NPU, HAS_ISP, HAS_VENC, HAS_JPEG, HAS_DRAM,       \
-        HAS_CRC, HAS_PMU, HAS_SD, HAS_USB_HS)
+        HAS_CRC, HAS_PMU, HAS_WIFI, HAS_BT, HAS_SD, HAS_ETH, HAS_USB_HS)
 
 //PLL1 800MHz
 #define OMV_OSC_PLL1M                       (3)
@@ -117,8 +120,9 @@
 #define OMV_RCC_IC14_SOURCE                 (RCC_ICCLKSOURCE_PLL1)
 #define OMV_RCC_IC14_CLKDIV                 (8)
 
+// 160MHz for I3C2: the 8MHz push-pull clock is a whole number of cycles (20).
 #define OMV_RCC_IC15_SOURCE                 (RCC_ICCLKSOURCE_PLL1)
-#define OMV_RCC_IC15_CLKDIV                 (16)
+#define OMV_RCC_IC15_CLKDIV                 (5)
 
 #define OMV_RCC_IC17_SOURCE                 (RCC_ICCLKSOURCE_PLL3)
 #define OMV_RCC_IC17_CLKDIV                 (4)
@@ -127,6 +131,7 @@
 #define OMV_RCC_IC18_CLKDIV                 (60)
 
 #define OMV_OSC_I2C3_SOURCE                 (RCC_I2C3CLKSOURCE_IC10)
+#define OMV_OSC_I3C2_SOURCE                 (RCC_I3C2CLKSOURCE_IC15)
 #define OMV_OSC_SPI5_SOURCE                 (RCC_SPI5CLKSOURCE_IC14)
 #define OMV_OSC_USART2_SOURCE               (RCC_USART2CLKSOURCE_IC14)
 
@@ -140,54 +145,42 @@
 #define OMV_OSC_HSI_DIV                     (RCC_HSI_DIV1)
 #define OMV_OSC_HSI_CAL                     (RCC_HSICALIBRATION_DEFAULT)
 
-//pcb ات باید مطابق با این باشه دقیقا
+
 // Power supply configuration
 #define OMV_PWR_SUPPLY                      (PWR_SMPS_SUPPLY)
 
 // Linker script constants (see common.ld.S).
-// --- بخش SRAM داخلی: دقیقاً از ساختار STM32N6 (مثل N6 Classic) ---
-#define OMV_MAIN_MEMORY                     SRAM2  // Data/BSS memory
-#define OMV_STACK_MEMORY                    SRAM2  // stack memory
+#define OMV_MAIN_MEMORY                     SRAM1  // Data/BSS memory
+#define OMV_STACK_MEMORY                    SRAM1  // stack memory
 #define OMV_RAMFUNC_MEMORY                  ITCM
 #define OMV_STACK_SIZE                      (64K)
 #define OMV_HEAP_MEMORY                     SRAM1  // libc/sbrk heap memory
 #define OMV_HEAP_SIZE                       (128K)
-#define OMV_DMA_MEMORY                      SRAM2  // Misc DMA buffers memory.
-#define OMV_DMA_MEMORY_D2                   SRAM7  // Domain 2 DMA buffers.
-#define OMV_GC_BLOCK0_MEMORY                SRAM2  // Main GC block in fast internal RAM
-#define OMV_GC_BLOCK0_SIZE                  (768K)
-
-// --- بخش حافظه خارجی (DRAM): تغییر یافته به FMC SDRAM (آدرس 0xC0000000) ---
-#define OMV_SB_MEMORY                       DRAM   // Streaming buffer memory (مثل 4P)
+#define OMV_SB_MEMORY                       DRAM   // Streaming buffer memory.
 #define OMV_SB_SIZE                         (1M)   // Streaming buffer size.
-
-// تخصیص حافظه‌های سنگین به SDRAM (مثل 4P)
-// از 32 مگابایت موجود، 4 مگابایت برای GC و 27 مگابایت برای UMA در نظر می‌گیریم
-#define OMV_GC_BLOCK1_MEMORY                DRAM   // Extra GC block
-#define OMV_GC_BLOCK1_SIZE                  (4M)
-#define OMV_FONT_CACHE_SIZE                 (32 * 1024) // Glyph cache
-
+#define OMV_DMA_MEMORY                      SRAM1  // Misc DMA buffers memory.
+#define OMV_DMA_MEMORY_D2                   SRAM7  // Domain 2 DMA buffers.
+#define OMV_GC_BLOCK0_MEMORY                SRAM2  // Main GC block
+#define OMV_GC_BLOCK0_SIZE                  (1M)
+#define OMV_GC_BLOCK1_MEMORY                DRAM   // Main GC block
+#define OMV_GC_BLOCK1_SIZE                  (24M)
+#define OMV_FONT_CACHE_SIZE                 (32 * 1024) // Glyph cache for draw_string(), from the heap.
 #define OMV_UMA_BLOCK0_MEMORY               DRAM   // Default UMA pool.
-#define OMV_UMA_BLOCK0_SIZE                 (27M)
+#define OMV_UMA_BLOCK0_SIZE                 (31M)
 #define OMV_UMA_BLOCK0_FLAGS                (UMA_EXTERNAL | UMA_DEFAULT)
-
-// --- بخش SRAM داخلی ادامه ---
 #define OMV_UMA_BLOCK1_MEMORY               SRAM1  // Fast UMA pool.
 #define OMV_UMA_BLOCK1_SIZE                 (580K)
 #define OMV_UMA_BLOCK1_FLAGS                (UMA_FAST | UMA_DTCM)
 #define OMV_UMA_BLOCK2_MEMORY               DTCM   // DTCM UMA pool.
 #define OMV_UMA_BLOCK2_SIZE                 (128K)
 #define OMV_UMA_BLOCK2_FLAGS                (UMA_DTCM)
-#define OMV_UMA_BLOCK3_MEMORY               SRAM3  // NPU AXI SRAM pool.
+#define OMV_UMA_BLOCK3_MEMORY               SRAM3 // NPU AXI SRAM pool.
 #define OMV_UMA_BLOCK3_SIZE                 (1792K)
 #define OMV_UMA_BLOCK3_FLAGS                (UMA_FAST | UMA_DTCM | UMA_TRANSIENT)
 #define OMV_MSC_BUF_SIZE                    (4K)   // USB MSC bot data
 #define OMV_VOSPI_DMA_BUFFER                ".d2_dma_buffer"
 
-// ==============================================================================
 // Memory map.
-// ==============================================================================
-// آدرس‌های SRAM داخلی STM32N6 (دقیقاً مشابه N6)
 #define OMV_DTCM_ORIGIN                     0x30000000
 #define OMV_DTCM_LENGTH                     128K
 #define OMV_ITCM_ORIGIN                     0x10000000
@@ -200,15 +193,10 @@
 #define OMV_SRAM3_LENGTH                    1792K       // 4 x 448KB
 #define OMV_SRAM7_ORIGIN                    0x38000000  // AHBSRAM1 + AHBSRAM2 combined
 #define OMV_SRAM7_LENGTH                    32K         // 16KB + 16KB = 32KB
+#define OMV_DRAM_ORIGIN                     0x90000000  // XSPI1
+#define OMV_DRAM_LENGTH                     64M         // 512 Mbits (64 MBytes)
 
-// 🔥 آدرس‌دهی FMC SDRAM شما (تغییر یافته از 0x90000000 به 0xC0000000)
-#define OMV_DRAM_ORIGIN                     0xC0000000  // FMC SDRAM Base Address
-#define OMV_DRAM_LENGTH                     32M         // 32 MB SDRAM
-
-// ==============================================================================
 // Flash configuration.
-// ==============================================================================
-// فلش خارجی (XSPI). این بخش باید ثابت بماند چون N6 فقط از طریق XSPI در آدرس 0x70000000 بوت می‌شود.
 #define OMV_FLASH_BOOT_ORIGIN               0x34180400
 #define OMV_FLASH_BOOT_LENGTH               512K
 #define OMV_FLASH_TXT_ORIGIN                0x70080000
@@ -242,6 +230,21 @@
 #define OMV_I2C4_SCL_PIN                    (&omv_pin_E13_I2C4)
 #define OMV_I2C4_SDA_PIN                    (&omv_pin_E14_I2C4)
 
+// Physical I3C buses.
+
+// I3C bus 2 (shares pins with I2C3)
+#define OMV_I3C2_ID                         (6)
+#define OMV_I3C2_SCL_PIN                    (&omv_pin_A8_I3C2)
+#define OMV_I3C2_SDA_PIN                    (&omv_pin_A9_I3C2)
+#define OMV_I3C2_DMA_CHANNEL_CR             (HPDMA1_Channel9)
+#define OMV_I3C2_DMA_CHANNEL_TX             (HPDMA1_Channel10)
+#define OMV_I3C2_DMA_CHANNEL_RX             (HPDMA1_Channel11)
+// The camera module's level shifters need a longer SCL high time for DAA,
+// and a slower push-pull clock to stay reliable while the PAG7936 shares
+// the bus. At 10 MHz, long frame reads end early about once a minute.
+#define OMV_I3C_DAA_SCL_HIGH_MIN_NS         (200)
+#define OMV_I3C_PP_FREQUENCY                (8000000)
+
 // Physical SPI buses.
 
 // SPI bus 2
@@ -256,17 +259,17 @@
 #define OMV_SPI2_DMA_RX_REQUEST             (GPDMA1_REQUEST_SPI2_RX)
 
 // SPI bus 5
-//#define OMV_SPI5_ID                         (5)
-//#define OMV_SPI5_SCLK_PIN                   (&omv_pin_E15_SPI5)
-//#define OMV_SPI5_MISO_PIN                   (&omv_pin_D4_SPI5)
-//#define OMV_SPI5_MOSI_PIN                   (&omv_pin_A4_SPI5)
-//#define OMV_SPI5_SSEL_PIN                   (&omv_pin_A3_SPI5)
-//#define OMV_SPI5_DMA_TX_CHANNEL             (GPDMA1_Channel13)
-//#define OMV_SPI5_DMA_TX_REQUEST             (GPDMA1_REQUEST_SPI5_TX)
-//#define OMV_SPI5_DMA_RX_CHANNEL             (GPDMA1_Channel14)
-//#define OMV_SPI5_DMA_RX_REQUEST             (GPDMA1_REQUEST_SPI5_RX)
-//#define OMV_SPI_DMA_LIST_PORTS              (DMA_LINK_ALLOCATED_PORT0)
-//#define OMV_SPI_DMA_XFER_PORTS              (DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1)
+#define OMV_SPI5_ID                         (5)
+#define OMV_SPI5_SCLK_PIN                   (&omv_pin_E15_SPI5)
+#define OMV_SPI5_MISO_PIN                   (&omv_pin_D4_SPI5)
+#define OMV_SPI5_MOSI_PIN                   (&omv_pin_A4_SPI5)
+#define OMV_SPI5_SSEL_PIN                   (&omv_pin_A3_SPI5)
+#define OMV_SPI5_DMA_TX_CHANNEL             (GPDMA1_Channel13)
+#define OMV_SPI5_DMA_TX_REQUEST             (GPDMA1_REQUEST_SPI5_TX)
+#define OMV_SPI5_DMA_RX_CHANNEL             (GPDMA1_Channel14)
+#define OMV_SPI5_DMA_RX_REQUEST             (GPDMA1_REQUEST_SPI5_RX)
+#define OMV_SPI_DMA_LIST_PORTS              (DMA_LINK_ALLOCATED_PORT0)
+#define OMV_SPI_DMA_XFER_PORTS              (DMA_SRC_ALLOCATED_PORT0 | DMA_DEST_ALLOCATED_PORT1)
 
 // SPI LCD Interface
 #define OMV_SPI_DISPLAY_CONTROLLER          (OMV_SPI2_ID)
@@ -287,6 +290,11 @@
 #define OMV_CSI_I2C_ID                      (OMV_I2C3_ID)
 #define OMV_CSI_I2C_SPEED                   (OMV_I2C_SPEED_STANDARD)
 
+// CSI I3C bus, used if I3C sensors are detected.
+#define OMV_CSI_I3C_ID                      (OMV_I3C2_ID)
+#define OMV_CSI_I3C_SPEED                   (OMV_I2C_SPEED_FULL)
+#define OMV_CSI_TOF_ENABLE                  (1)
+
 // FIR I2C bus
 #define OMV_FIR_I2C_ID                      (OMV_I2C2_ID)
 #define OMV_FIR_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
@@ -296,11 +304,11 @@
 #define OMV_TOF_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
 
 // IMU SPI bus
-//#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
-//#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
-//#define OMV_IMU_CHIP_LSM6DSM                (1)
-//#define OMV_IMU_X_Y_ROTATION_DEGREES        90
-//#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
+#define OMV_IMU_I2C_ID                      (OMV_I2C4_ID)
+#define OMV_IMU_I2C_SPEED                   (OMV_I2C_SPEED_FULL)
+#define OMV_IMU_CHIP_LSM6DSM                (1)
+#define OMV_IMU_X_Y_ROTATION_DEGREES        90
+#define OMV_IMU_MOUNTING_Z_DIRECTION        -1
 
 // MDF1
 #define OMV_MDF                             (ADF1_Filter0)
@@ -337,7 +345,10 @@
 #define OMV_CSI_HW_CROP_ENABLE              (1)
 #define OMV_CSI_MAX_DEVICES                 (3)
 #define OMV_CSI_STATS_ENABLE                (1)
+#define OMV_CSI_STATS_IMAGE_ENABLE          (1)
 #define OMV_CSI_HW_SCALE_ENABLE             (1)
+#define OMV_CSI_HW_CCM_ENABLE               (1)
+#define OMV_CSI_HW_BLC_ENABLE               (1)
 
 #define OMV_CSI_D0_PIN                      (&omv_pin_A1_DCMI)
 #define OMV_CSI_D1_PIN                      (&omv_pin_A10_DCMI)
