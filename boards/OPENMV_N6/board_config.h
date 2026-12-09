@@ -71,7 +71,7 @@
 #define OMV_PROTOCOL_STDIO_BUFFER_SIZE      (2048)
 #define OMV_PROTOCOL_HW_CAPS                OMV_PROTOCOL_HW_CAPS_MAKE( \
         HAS_GPU, HAS_NPU, HAS_ISP, HAS_VENC, HAS_JPEG, HAS_DRAM,       \
-        HAS_CRC, HAS_PMU, HAS_WIFI, HAS_BT, HAS_SD, HAS_ETH, HAS_USB_HS)
+        HAS_CRC, HAS_PMU, HAS_SD, HAS_USB_HS)
 
 //PLL1 800MHz
 #define OMV_OSC_PLL1M                       (3)
