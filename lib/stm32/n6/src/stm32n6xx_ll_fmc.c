@@ -55,6 +55,11 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
+
+#ifndef HAL_SDRAM_MODULE_ENABLED
+#define HAL_SDRAM_MODULE_ENABLED
+#endif
+
 #include "stm32n6xx_hal.h"
 
 /** @addtogroup STM32N6xx_HAL_Driver
