@@ -112,6 +112,14 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
+// در بالای فایل stm32n6xx_hal_sdram.c، قبل از #include
+#ifndef HAL_SDRAM_MODULE_ENABLED
+#define HAL_SDRAM_MODULE_ENABLED
+#endif
+
+
+
+
 #include "stm32n6xx_hal.h"
 
 
